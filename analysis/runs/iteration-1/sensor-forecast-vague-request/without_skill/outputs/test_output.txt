@@ -1,0 +1,8 @@
+sensors: ['sensor_0', 'sensor_1', 'sensor_2', 'sensor_3', 'sensor_4', 'sensor_5'] rows: 4000 splits: (0, 2800) (2800, 3400) (3400, 4000)
+windows: 2681 577 577
+/home/claude/ml-distributed-training-workspace/iteration-1/sensor-forecast-vague-request/without_skill/outputs/forecast/model.py:16: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(enc, layers)
+params: 83024
+forward ok (8, 24, 6), loss=1.4621, all 31 params have finite grads
+overfit one batch: 1.4714 -> 0.0278
+ALL TESTS PASSED
