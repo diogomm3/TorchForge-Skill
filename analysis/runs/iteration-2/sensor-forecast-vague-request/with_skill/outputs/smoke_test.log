@@ -1,0 +1,9 @@
+PASS  1. model builds, params finite  -> 0.265M params
+PASS  2. data: batch loads  -> {'x': '(8, 96, 6) torch.float32', 'y': '(8, 24, 6) torch.float32', 'start': '(8,) torch.int64'}
+PASS  3. forward pass  -> loss=1.0140
+PASS  4. backward pass (all params get finite grads)  -> grad_norm=4.2482
+PASS  5. overfit one batch (<= 300 steps)  -> loss 1.0140 -> 0.1008 in 10 steps
+PASS  6. attention: flash == reference  -> 3 attention layers, max |diff|=2.38e-07 (tolerance 1e-04)
+PASS  7. mixed precision forward/backward  -> bf16 ok, loss=1.0140
+
+7/7 checks passed
