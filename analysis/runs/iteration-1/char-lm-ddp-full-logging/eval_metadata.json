@@ -1,0 +1,20 @@
+{
+  "eval_name": "char-lm-ddp-full-logging",
+  "prompt": "i want to train a small GPT-style character-level language model on the text file input.txt in this folder. we have a 4xA100 box so please use distributed pytorch (DDP is fine), and i want everything logged to weights & biases, project name 'charlm-test' - samples, gradients, weights, activations, the lot. make sure the forward and backward pass actually work before we launch anything big.\nInput files: input.txt",
+  "assertions": [
+    "A forward and backward pass test was executed on the model and its output shows it passing (finite loss and finite gradients on all parameters)",
+    "The testing includes an overfit-a-single-batch check showing the loss dropping substantially",
+    "A real training run with 2 or more processes (torchrun, CPU or GPU) was executed to completion",
+    "Training or validation loss decreased during the executed short training run",
+    "The wandb logging records per-layer gradient information (norms or histograms)",
+    "The wandb logging records weight/parameter histograms",
+    "The wandb logging records activation statistics or histograms (e.g. via forward hooks)",
+    "The wandb logging records data samples together with model predictions (table or images)",
+    "Checkpoint saving and resuming training is implemented AND a resume was actually demonstrated in a run",
+    "The training script uses mixed precision, gradient clipping and an LR warmup/decay schedule",
+    "A multi-GPU torchrun launch command is provided to the user",
+    "The choices/defaults made on the user's behalf (model size, strategy, logging level, split, etc.) are explicitly stated",
+    "The wandb logging records throughput/step-time and GPU or memory stats",
+    "The wandb samples include model-generated text (not just loss curves)"
+  ]
+}
