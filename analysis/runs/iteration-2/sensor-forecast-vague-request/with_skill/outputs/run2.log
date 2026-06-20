@@ -1,0 +1,27 @@
+W1125 09:27:41.220000 637 dist-packages/torch/distributed/run.py:982] 
+W1125 09:27:41.220000 637 dist-packages/torch/distributed/run.py:982] *****************************************
+W1125 09:27:41.220000 637 dist-packages/torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1125 09:27:41.220000 637 dist-packages/torch/distributed/run.py:982] *****************************************
+wandb: Tracking run with wandb version 0.31.2
+wandb: View this run in the terminal with `wandb leet`
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+wandb: logging graph, to disable use `wandb.watch(log_graph=False)`
+[resume] runs/short/checkpoints/step_000000060 @ step 60
+world=2 device=cpu strategy=ddp flash=True global_batch=64 steps=90
+[eval] step 90: loss=0.0331 mae=0.1412 mae_s0=0.1883 mae_s1=0.1722 mae_s2=0.1468 mae_s3=0.1324 mae_s4=0.1096 mae_s5=0.0979 naive_mae=0.8694 rmse=0.1817 skill=0.9722
+wandb: Adding directory to artifact (runs/short/checkpoints/step_000000090)... Done. 0.0s
+wandb:                          +243 ...
+wandb: act_absmax/blocks.0.attn.proj 1.00781
+wandb:  act_absmax/blocks.0.attn.qkv 2.34375
+wandb:     act_absmax/blocks.0.mlp.0 2.48438
+wandb:     act_absmax/blocks.0.mlp.2 1.32031
+wandb:     act_absmax/blocks.0.norm1 3.6275
+wandb:     act_absmax/blocks.0.norm2 3.99561
+wandb: act_absmax/blocks.1.attn.proj 1.03125
+wandb:  act_absmax/blocks.1.attn.qkv 3.3125
+wandb:     act_absmax/blocks.1.mlp.0 2.6875
+wandb:     act_absmax/blocks.1.mlp.2 1.38281
+wandb:                          +269 ...
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/short/wandb/offline-run-20261125_092745-52ammwor
+wandb: Find logs at: runs/short/wandb/offline-run-20261125_092745-52ammwor/logs
