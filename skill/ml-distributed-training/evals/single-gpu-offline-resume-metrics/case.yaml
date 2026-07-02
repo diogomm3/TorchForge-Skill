@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: single-gpu-offline-resume-metrics
+expected_outcome: |
+  A project that trains an MLP/transformer-lite classifier on data.csv with native torch code, runs as a single process (rank 0) and under torchrun, falls back to offline W&B with a sync script, writes metrics.jsonl/csv usable for plotting, shows tqdm bars in training and inference, resumes exactly after interruption, and has tested forward/backward.
+context:
+  scaffold_script: place-files.sh
