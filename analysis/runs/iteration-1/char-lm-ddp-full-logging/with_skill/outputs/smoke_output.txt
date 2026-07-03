@@ -1,0 +1,10 @@
+$ python smoke_test.py --dist-check --bs 4 --steps 120 --batch_size 4
+PASS  1. model builds, params finite  -> 4.798M params
+PASS  2. data: batch loads  -> {'input_ids': '(4, 256) torch.int64', 'labels': '(4, 256) torch.int64'}
+PASS  3. forward pass  -> loss=3.5384
+PASS  4. backward pass (all params get finite grads)  -> grad_norm=11.7511
+PASS  5. overfit one batch (120 steps)  -> loss 3.4511 -> 0.0740
+PASS  6. mixed precision forward/backward  -> bf16 ok, loss=3.5382
+PASS  7. distributed (ddp) 2-process check  -> 2 procs, gloo/cpu, strategy=ddp: wrap + fwd/bwd + 2 SGD steps, params in sync
+
+7/7 checks passed
