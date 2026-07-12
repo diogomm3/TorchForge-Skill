@@ -1,0 +1,47 @@
+W1125 09:27:53.858000 706 dist-packages/torch/distributed/run.py:982] 
+W1125 09:27:53.858000 706 dist-packages/torch/distributed/run.py:982] *****************************************
+W1125 09:27:53.858000 706 dist-packages/torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1125 09:27:53.858000 706 dist-packages/torch/distributed/run.py:982] *****************************************
+[W1125 09:27:53.133969682 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:41207 (errno: 97 - Address family not supported by protocol).
+[W1125 09:27:53.174850347 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:45937 (errno: 97 - Address family not supported by protocol).
+[W1125 09:27:56.705066574 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:45937 (errno: 97 - Address family not supported by protocol).
+[W1125 09:27:56.848067691 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:45937 (errno: 97 - Address family not supported by protocol).
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in runs/short/wandb/offline-run-20261125_092756-ibmbagv4
+wandb: View this run in the terminal with `wandb leet`
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+[resume] runs/short/checkpoints/step_000000060 @ step 60
+world=2 device=cpu strategy=fsdp flash=True global_batch=64 steps=90
+[eval] step 90: acc=0.5694 loss=0.7163
+wandb: Adding directory to artifact (runs/short/checkpoints/step_000000090)... Done. 0.0s
+wandb: 
+wandb: Run history:
+wandb: act_absmax/blocks.0.attn.proj ▁
+wandb:  act_absmax/blocks.0.attn.qkv ▁
+wandb:     act_absmax/blocks.0.mlp.0 ▁
+wandb:     act_absmax/blocks.0.mlp.2 ▁
+wandb:     act_absmax/blocks.0.norm1 ▁
+wandb: act_absmax/blocks.1.attn.proj ▁
+wandb:  act_absmax/blocks.1.attn.qkv ▁
+wandb:     act_absmax/blocks.1.mlp.0 ▁
+wandb:     act_absmax/blocks.1.mlp.2 ▁
+wandb:     act_absmax/blocks.1.norm1 ▁
+wandb:                          +276 ...
+wandb: 
+wandb: Run summary:
+wandb: act_absmax/blocks.0.attn.proj 0.28516
+wandb:  act_absmax/blocks.0.attn.qkv 1.125
+wandb:     act_absmax/blocks.0.mlp.0 1.48438
+wandb:     act_absmax/blocks.0.mlp.2 0.82422
+wandb:     act_absmax/blocks.0.norm1 4.34375
+wandb: act_absmax/blocks.1.attn.proj 0.58984
+wandb:  act_absmax/blocks.1.attn.qkv 1.42969
+wandb:     act_absmax/blocks.1.mlp.0 1.375
+wandb:     act_absmax/blocks.1.mlp.2 0.83594
+wandb:     act_absmax/blocks.1.norm1 4
+wandb:                          +288 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/short/wandb/offline-run-20261125_092756-ibmbagv4
+wandb: Find logs at: runs/short/wandb/offline-run-20261125_092756-ibmbagv4/logs
