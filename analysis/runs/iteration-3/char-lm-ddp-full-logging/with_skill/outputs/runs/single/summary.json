@@ -1,0 +1,15 @@
+{
+  "data/train_windows": 8436,
+  "data/val_windows": 468,
+  "data/train_chars": 270003,
+  "data/val_chars": 30001,
+  "data/vocab": 29,
+  "model/params_total": 606976,
+  "model/params_trainable": 606976,
+  "model/params_millions": 0.607,
+  "model/flops_per_fwd_sample": 82264064,
+  "best/val_loss": 2.0986175537109375,
+  "best/step": 40,
+  "final/acc": 0.3759765625,
+  "final/loss": 2.0986175537109375
+}
