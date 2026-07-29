@@ -1,0 +1,49 @@
+W1126 12:50:06.898000 305 dist-packages/torch/distributed/run.py:982] 
+W1126 12:50:06.898000 305 dist-packages/torch/distributed/run.py:982] *****************************************
+W1126 12:50:06.898000 305 dist-packages/torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1126 12:50:06.898000 305 dist-packages/torch/distributed/run.py:982] *****************************************
+[W1126 12:50:06.824510494 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:38727 (errno: 97 - Address family not supported by protocol).
+[W1126 12:50:07.027980470 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:37107 (errno: 97 - Address family not supported by protocol).
+[W1126 12:50:08.543200188 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:37107 (errno: 97 - Address family not supported by protocol).
+[W1126 12:50:08.553931914 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:37107 (errno: 97 - Address family not supported by protocol).
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in runs/charlm_fix/wandb/offline-run-20261126_125008-o65dz4su
+wandb: View this run in the terminal with `wandb leet`
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+wandb: logging graph, to disable use `wandb.watch(log_graph=False)`
+world=2 device=cpu strategy=ddp flash=True global_batch=128 steps=20
+[eval] step 10: acc=0.0148 loss=4.0221
+wandb: Adding directory to artifact (runs/charlm_fix/checkpoints/step_000000010)... Done. 0.0s
+[eval] step 20: acc=0.1561 loss=3.7568
+wandb: Adding directory to artifact (runs/charlm_fix/checkpoints/step_000000020)... Done. 0.0s
+wandb: 
+wandb: Run history:
+wandb: act_absmax/blocks.0.attn.proj ▁
+wandb:  act_absmax/blocks.0.attn.qkv ▁
+wandb:     act_absmax/blocks.0.mlp.0 ▁
+wandb:     act_absmax/blocks.0.mlp.2 ▁
+wandb:     act_absmax/blocks.0.norm1 ▁
+wandb:     act_absmax/blocks.0.norm2 ▁
+wandb: act_absmax/blocks.1.attn.proj ▁
+wandb:  act_absmax/blocks.1.attn.qkv ▁
+wandb:     act_absmax/blocks.1.mlp.0 ▁
+wandb:     act_absmax/blocks.1.mlp.2 ▁
+wandb:                          +156 ...
+wandb: 
+wandb: Run summary:
+wandb: act_absmax/blocks.0.attn.proj 0.04224
+wandb:  act_absmax/blocks.0.attn.qkv 0.75391
+wandb:     act_absmax/blocks.0.mlp.0 0.82031
+wandb:     act_absmax/blocks.0.mlp.2 0.05664
+wandb:     act_absmax/blocks.0.norm1 4.69989
+wandb:     act_absmax/blocks.0.norm2 4.8229
+wandb: act_absmax/blocks.1.attn.proj 0.04272
+wandb:  act_absmax/blocks.1.attn.qkv 0.76953
+wandb:     act_absmax/blocks.1.mlp.0 0.72266
+wandb:     act_absmax/blocks.1.mlp.2 0.05884
+wandb:                          +170 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/charlm_fix/wandb/offline-run-20261126_125008-o65dz4su
+wandb: Find logs at: runs/charlm_fix/wandb/offline-run-20261126_125008-o65dz4su/logs
