@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: char-lm-ddp-full-logging
+expected_outcome: |
+  A project directory containing a char-level GPT model, a dataset over input.txt, a distributed (DDP, torchrun) train script, and a wandb setup logging scalars, generated text samples, gradients/weights histograms and more. A forward+backward test was actually run and passed. A short real training run was executed and the loss went down. Launch command for 4 GPUs provided.
+context:
+  scaffold_script: place-files.sh
