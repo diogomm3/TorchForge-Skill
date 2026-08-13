@@ -1,0 +1,5 @@
+torch
+wandb
+numpy
+pandas
+matplotlib
