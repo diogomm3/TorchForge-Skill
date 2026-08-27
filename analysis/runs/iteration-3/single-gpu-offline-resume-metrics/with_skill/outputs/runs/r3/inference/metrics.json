@@ -1,0 +1,10 @@
+{
+  "split": "val",
+  "weights": "runs/r3/final_model.pt",
+  "num_examples": 400,
+  "world_size": 2,
+  "metrics": {
+    "acc": 0.824999988079071,
+    "loss": 0.3804844617843628
+  }
+}
