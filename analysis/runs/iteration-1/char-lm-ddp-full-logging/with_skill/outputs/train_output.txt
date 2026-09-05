@@ -1,0 +1,87 @@
+$ torchrun --standalone --nproc_per_node=2 train.py --max_steps 60 --batch_size 8 --warmup_steps 10 --eval_every 30 --save_every 30 --eval_batches 5 --hist_every 30 --sample_every 30 --log_every 5 --num_workers 0 --wandb_mode offline --wandb_level full --out_dir runs --run_name smoke --precision fp32 --log_checkpoint_artifacts false
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in runs/smoke/wandb/offline-run-20261124_105148-v6596p3p
+wandb: View this run in the terminal with `wandb leet`
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+wandb: logging graph, to disable use `wandb.watch(log_graph=False)`
+world=2 device=cpu strategy=ddp global_batch=16 steps=60
+[eval] step 30: acc=0.3588 loss=2.0028
+[eval] step 60: acc=0.4064 loss=1.8599
+wandb: 
+wandb: Run history:
+wandb: act_absmax/blocks.0.fc_proj ▁█
+wandb:     act_absmax/blocks.0.ln1 █▁
+wandb:     act_absmax/blocks.0.ln2 █▁
+wandb:     act_absmax/blocks.0.qkv ▁█
+wandb:      act_absmax/blocks.1.fc ▁█
+wandb:     act_absmax/blocks.1.ln1 █▁
+wandb:    act_absmax/blocks.1.proj ▁█
+wandb: act_absmax/blocks.2.fc_proj ▁█
+wandb:     act_absmax/blocks.2.ln1 █▁
+wandb:     act_absmax/blocks.2.ln2 █▁
+wandb:                        +264 ...
+wandb: 
+wandb: Run summary:
+wandb: act_absmax/blocks.0.fc_proj 0.9375
+wandb:     act_absmax/blocks.0.ln1 4.4903
+wandb:     act_absmax/blocks.0.ln2 4.47092
+wandb:     act_absmax/blocks.0.qkv 1.81481
+wandb:      act_absmax/blocks.1.fc 2.60961
+wandb:     act_absmax/blocks.1.ln1 3.68107
+wandb:    act_absmax/blocks.1.proj 0.26341
+wandb: act_absmax/blocks.2.fc_proj 0.95479
+wandb:     act_absmax/blocks.2.ln1 3.82677
+wandb:     act_absmax/blocks.2.ln2 3.8529
+wandb:                        +278 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/smoke/wandb/offline-run-20261124_105148-v6596p3p
+wandb: Find logs at: runs/smoke/wandb/offline-run-20261124_105148-v6596p3p/logs
+
+=== second invocation (resume, --max_steps 70) ===
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in runs/smoke/wandb/offline-run-20261124_105235-v6596p3p
+wandb: View this run in the terminal with `wandb leet`
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+wandb: logging graph, to disable use `wandb.watch(log_graph=False)`
+[resume] runs/smoke/checkpoints/step_000000060 @ step 60
+world=2 device=cpu strategy=ddp global_batch=16 steps=70
+[eval] step 70: acc=0.4165 loss=1.8253
+wandb: 
+wandb: Run history:
+wandb: act_absmax/blocks.0.fc_proj ▁
+wandb:     act_absmax/blocks.0.ln1 ▁
+wandb:     act_absmax/blocks.0.ln2 ▁
+wandb:     act_absmax/blocks.0.qkv ▁
+wandb:      act_absmax/blocks.1.fc ▁
+wandb:     act_absmax/blocks.1.ln1 ▁
+wandb:    act_absmax/blocks.1.proj ▁
+wandb: act_absmax/blocks.2.fc_proj ▁
+wandb:     act_absmax/blocks.2.ln1 ▁
+wandb:     act_absmax/blocks.2.ln2 ▁
+wandb:                        +264 ...
+wandb: 
+wandb: Run summary:
+wandb: act_absmax/blocks.0.fc_proj 1.21746
+wandb:     act_absmax/blocks.0.ln1 4.39569
+wandb:     act_absmax/blocks.0.ln2 4.13563
+wandb:     act_absmax/blocks.0.qkv 2.18983
+wandb:      act_absmax/blocks.1.fc 2.72018
+wandb:     act_absmax/blocks.1.ln1 4.17526
+wandb:    act_absmax/blocks.1.proj 0.50592
+wandb: act_absmax/blocks.2.fc_proj 0.9763
+wandb:     act_absmax/blocks.2.ln1 3.84331
+wandb:     act_absmax/blocks.2.ln2 3.83589
+wandb:                        +278 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/smoke/wandb/offline-run-20261124_105235-v6596p3p
+wandb: Find logs at: runs/smoke/wandb/offline-run-20261124_105235-v6596p3p/logs
+
+checkpoints
+final_model.pt
+model_architecture.txt
+wandb
+wandb_run_id.txt
