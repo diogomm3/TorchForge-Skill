@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: sensor-forecast-vague-request
+expected_outcome: |
+  A working time-series forecasting model with a windowed dataset over sensors.csv (time-based train/val split), distributed training script, smoke test of forward/backward, wandb with comprehensive logging including forecast sample plots/tables. States the assumptions it made since the request was vague (context/horizon, DDP, logging level). Short run executed and loss decreasing.
+context:
+  scaffold_script: place-files.sh
