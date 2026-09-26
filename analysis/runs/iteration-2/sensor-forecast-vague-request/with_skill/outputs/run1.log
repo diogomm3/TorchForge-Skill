@@ -1,0 +1,45 @@
+W1125 09:27:17.907000 517 dist-packages/torch/distributed/run.py:982] 
+W1125 09:27:17.907000 517 dist-packages/torch/distributed/run.py:982] *****************************************
+W1125 09:27:17.907000 517 dist-packages/torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1125 09:27:17.907000 517 dist-packages/torch/distributed/run.py:982] *****************************************
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in runs/short/wandb/offline-run-20261125_092720-52ammwor
+wandb: View this run in the terminal with `wandb leet`
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+wandb: logging graph, to disable use `wandb.watch(log_graph=False)`
+world=2 device=cpu strategy=ddp flash=True global_batch=64 steps=60
+[eval] step 30: loss=0.0635 mae=0.1980 mae_s0=0.2451 mae_s1=0.2405 mae_s2=0.2201 mae_s3=0.1901 mae_s4=0.1529 mae_s5=0.1393 naive_mae=0.8694 rmse=0.2515 skill=0.9466
+wandb: Adding directory to artifact (runs/short/checkpoints/step_000000030)... Done. 0.0s
+[eval] step 60: loss=0.0359 mae=0.1471 mae_s0=0.1967 mae_s1=0.1757 mae_s2=0.1542 mae_s3=0.1384 mae_s4=0.1142 mae_s5=0.1034 naive_mae=0.8694 rmse=0.1894 skill=0.9698
+wandb: Adding directory to artifact (runs/short/checkpoints/step_000000060)... Done. 0.0s
+wandb: 
+wandb: Run history:
+wandb: act_absmax/blocks.0.attn.proj ▁█
+wandb:  act_absmax/blocks.0.attn.qkv ▁█
+wandb:     act_absmax/blocks.0.mlp.0 ▁█
+wandb:     act_absmax/blocks.0.mlp.2 ▁█
+wandb:     act_absmax/blocks.0.norm1 █▁
+wandb:     act_absmax/blocks.0.norm2 █▁
+wandb: act_absmax/blocks.1.attn.proj ▁█
+wandb:  act_absmax/blocks.1.attn.qkv ▁█
+wandb:     act_absmax/blocks.1.mlp.0 ▁█
+wandb:     act_absmax/blocks.1.mlp.2 ▁█
+wandb:                          +243 ...
+wandb: 
+wandb: Run summary:
+wandb: act_absmax/blocks.0.attn.proj 0.94531
+wandb:  act_absmax/blocks.0.attn.qkv 2.25
+wandb:     act_absmax/blocks.0.mlp.0 2.39062
+wandb:     act_absmax/blocks.0.mlp.2 1.38281
+wandb:     act_absmax/blocks.0.norm1 3.68237
+wandb:     act_absmax/blocks.0.norm2 3.47673
+wandb: act_absmax/blocks.1.attn.proj 0.89453
+wandb:  act_absmax/blocks.1.attn.qkv 3.09375
+wandb:     act_absmax/blocks.1.mlp.0 2.76562
+wandb:     act_absmax/blocks.1.mlp.2 1.19531
+wandb:                          +269 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/short/wandb/offline-run-20261125_092720-52ammwor
+wandb: Find logs at: runs/short/wandb/offline-run-20261125_092720-52ammwor/logs
