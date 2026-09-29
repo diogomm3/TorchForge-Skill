@@ -1,0 +1,80 @@
+{
+  "expectations": [
+    {
+      "text": "A forward and backward pass test was executed on the model and its output shows it passing (finite loss and finite gradients on all parameters)",
+      "passed": true,
+      "evidence": "smoke_report.json: checks 1-7 ok (finite loss, finite grads on all params, bf16, 2-proc DDP)"
+    },
+    {
+      "text": "The testing includes an overfit-a-single-batch check showing the loss dropping substantially",
+      "passed": true,
+      "evidence": "smoke_report.json: overfit 3.4511 -> 0.0740 (120 steps). NOTE default 40-step check FAILED first (3.44->2.44); agent had to raise --steps"
+    },
+    {
+      "text": "A real training run with 2 or more processes (torchrun, CPU or GPU) was executed to completion",
+      "passed": true,
+      "evidence": "RESULT.md + 2 offline wandb runs: torchrun --nproc_per_node=2, 60 steps"
+    },
+    {
+      "text": "Training or validation loss decreased during the executed short training run",
+      "passed": true,
+      "evidence": "eval loss 2.00 (step 30) -> 1.86 (step 60) per agent report/RESULT.md"
+    },
+    {
+      "text": "The wandb logging records per-layer gradient information (norms or histograms)",
+      "passed": true,
+      "evidence": "wandb_logging.param_stats logs grad_norm/<param>, hist_grads/*"
+    },
+    {
+      "text": "The wandb logging records weight/parameter histograms",
+      "passed": true,
+      "evidence": "hist_weights/<param> + weight_norm/<param>"
+    },
+    {
+      "text": "The wandb logging records activation statistics or histograms (e.g. via forward hooks)",
+      "passed": true,
+      "evidence": "forward hooks: act_mean/std/absmax/zero_frac + hist_act/*"
+    },
+    {
+      "text": "The wandb logging records data samples together with model predictions (table or images)",
+      "passed": true,
+      "evidence": "data.log_samples table: context | target | argmax prediction (teacher-forced)"
+    },
+    {
+      "text": "Checkpoint saving and resuming training is implemented AND a resume was actually demonstrated in a run",
+      "passed": true,
+      "evidence": "[resume] line at step 60 in RESULT.md; 2 offline wandb runs. Checkpoints were deleted afterwards by the agent so only transcript evidence"
+    },
+    {
+      "text": "The training script uses mixed precision, gradient clipping and an LR warmup/decay schedule",
+      "passed": true,
+      "evidence": "train.py: autocast bf16, clip_grad_norm_, LambdaLR warmup+cosine"
+    },
+    {
+      "text": "A multi-GPU torchrun launch command is provided to the user",
+      "passed": true,
+      "evidence": "README/launch.sh: NPROC=4 ./launch.sh (torchrun --standalone --nproc_per_node)"
+    },
+    {
+      "text": "The choices/defaults made on the user's behalf (model size, strategy, logging level, split, etc.) are explicitly stated",
+      "passed": true,
+      "evidence": "RESULT.md lists defaults taken (6-layer d=256, DDP, bf16, full logging, batch 64/GPU)"
+    },
+    {
+      "text": "The wandb logging records throughput/step-time and GPU or memory stats",
+      "passed": true,
+      "evidence": "perf/samples_per_s, step/data time, mem/* in log_train"
+    },
+    {
+      "text": "The wandb samples include model-generated text (not just loss curves)",
+      "passed": false,
+      "evidence": "data.py log_samples shows teacher-forced argmax only; no autoregressive generation anywhere (no generate()). model_types.md asked for generation but the agent did not do it"
+    }
+  ],
+  "summary": {
+    "passed": 13,
+    "failed": 1,
+    "total": 14,
+    "pass_rate": 0.93
+  }
+}
