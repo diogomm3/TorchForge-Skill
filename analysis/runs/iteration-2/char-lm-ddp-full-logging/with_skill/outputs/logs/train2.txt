@@ -1,0 +1,388 @@
+[W1125 09:29:11.639023279 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:45971 (errno: 97 - Address family not supported by protocol).
+[W1125 09:29:11.768297422 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:45777 (errno: 97 - Address family not supported by protocol).
+[W1125 09:29:12.186555287 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:45777 (errno: 97 - Address family not supported by protocol).
+[W1125 09:29:13.496272769 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:45777 (errno: 97 - Address family not supported by protocol).
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in runs/shortrun/wandb/offline-run-20261125_092913-22bwctdh
+wandb: View this run in the terminal with `wandb leet`
+wandb: WARNING Symlinked 1 file into the W&B run directory; call wandb.save again to sync new files.
+wandb: logging graph, to disable use `wandb.watch(log_graph=False)`
+world=2 device=cpu strategy=ddp flash=True global_batch=16 steps=80
+Traceback (most recent call last):
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 843, in main
+    trainer.fit()
+    ~~~~~~~~~~~^^
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 786, in fit
+    self._evaluate_and_sample(last_batch)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 732, in _evaluate_and_sample
+    samples = make_samples(
+        self.model, first, cfg, info, self._autocast)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 304, in make_samples
+    generated = data_mod.generate_samples(
+        model, first[0], cfg.num_samples, info.device)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/data.py", line 225, in generate_samples
+    logits = model(input_ids=seq)["logits"][:, -1].float().cpu()
+             ~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1912, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1737, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/model.py", line 159, in forward
+    h = self.drop(self.tok(input_ids) + self.pos(pos))
+                                        ~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1841, in inner
+    result = forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        self.sparse,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/functional.py", line 2621, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index out of range in self
+Traceback (most recent call last):
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 843, in main
+    trainer.fit()
+    ~~~~~~~~~~~^^
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 786, in fit
+    self._evaluate_and_sample(last_batch)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 732, in _evaluate_and_sample
+    samples = make_samples(
+        self.model, first, cfg, info, self._autocast)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 304, in make_samples
+    generated = data_mod.generate_samples(
+        model, first[0], cfg.num_samples, info.device)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/data.py", line 225, in generate_samples
+    logits = model(input_ids=seq)["logits"][:, -1].float().cpu()
+             ~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1912, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1737, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1841, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/model.py", line 159, in forward
+    h = self.drop(self.tok(input_ids) + self.pos(pos))
+                                        ~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1841, in inner
+    result = forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        self.sparse,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/functional.py", line 2621, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index out of range in self
+wandb: 
+wandb: Run history:
+wandb: act_absmax/blocks.0.attn.proj ▁█
+wandb:  act_absmax/blocks.0.attn.qkv ▁█
+wandb:     act_absmax/blocks.0.mlp.0 ▁█
+wandb:     act_absmax/blocks.0.mlp.2 ▁█
+wandb:     act_absmax/blocks.0.norm1 █▁
+wandb:     act_absmax/blocks.0.norm2 █▁
+wandb: act_absmax/blocks.1.attn.proj ▁█
+wandb:  act_absmax/blocks.1.attn.qkv ▁█
+wandb:     act_absmax/blocks.1.mlp.0 ▁█
+wandb:     act_absmax/blocks.1.mlp.2 ▁█
+wandb:                          +154 ...
+wandb: 
+wandb: Run summary:
+wandb: act_absmax/blocks.0.attn.proj 0.11177
+wandb:  act_absmax/blocks.0.attn.qkv 1.71784
+wandb:     act_absmax/blocks.0.mlp.0 1.27449
+wandb:     act_absmax/blocks.0.mlp.2 0.96245
+wandb:     act_absmax/blocks.0.norm1 3.74332
+wandb:     act_absmax/blocks.0.norm2 3.81416
+wandb: act_absmax/blocks.1.attn.proj 0.32101
+wandb:  act_absmax/blocks.1.attn.qkv 1.07983
+wandb:     act_absmax/blocks.1.mlp.0 1.13484
+wandb:     act_absmax/blocks.1.mlp.2 0.55345
+wandb:                          +164 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync runs/shortrun/wandb/offline-run-20261125_092913-22bwctdh
+wandb: Find logs at: runs/shortrun/wandb/offline-run-20261125_092913-22bwctdh/logs
+Traceback (most recent call last):
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 861, in <module>
+    main(sys.argv[1:])
+    ~~~~^^^^^^^^^^^^^^
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 843, in main
+    trainer.fit()
+    ~~~~~~~~~~~^^
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 786, in fit
+    self._evaluate_and_sample(last_batch)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 732, in _evaluate_and_sample
+    samples = make_samples(
+        self.model, first, cfg, info, self._autocast)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 304, in make_samples
+    generated = data_mod.generate_samples(
+        model, first[0], cfg.num_samples, info.device)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/data.py", line 225, in generate_samples
+    logits = model(input_ids=seq)["logits"][:, -1].float().cpu()
+             ~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1912, in forward
+    else self._run_ddp_forward(*inputs, **kwargs)
+         ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1737, in _run_ddp_forward
+    return self.module(*inputs, **kwargs)  # type: ignore[index]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1841, in inner
+    result = forward_call(*args, **kwargs)
+  File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/model.py", line 159, in forward
+    h = self.drop(self.tok(input_ids) + self.pos(pos))
+                                        ~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+    return inner()
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1841, in inner
+    result = forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+    return F.embedding(
+           ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<5 lines>...
+        self.sparse,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/torch/nn/functional.py", line 2621, in embedding
+    return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IndexError: index out of range in self
+[rank1]: Traceback (most recent call last):
+[rank1]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 861, in <module>
+[rank1]:     main(sys.argv[1:])
+[rank1]:     ~~~~^^^^^^^^^^^^^^
+[rank1]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 843, in main
+[rank1]:     trainer.fit()
+[rank1]:     ~~~~~~~~~~~^^
+[rank1]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 786, in fit
+[rank1]:     self._evaluate_and_sample(last_batch)
+[rank1]:     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+[rank1]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 732, in _evaluate_and_sample
+[rank1]:     samples = make_samples(
+[rank1]:         self.model, first, cfg, info, self._autocast)
+[rank1]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 304, in make_samples
+[rank1]:     generated = data_mod.generate_samples(
+[rank1]:         model, first[0], cfg.num_samples, info.device)
+[rank1]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/data.py", line 225, in generate_samples
+[rank1]:     logits = model(input_ids=seq)["logits"][:, -1].float().cpu()
+[rank1]:              ~~~~~^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1912, in forward
+[rank1]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank1]:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1737, in _run_ddp_forward
+[rank1]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank1]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+[rank1]:     return forward_call(*args, **kwargs)
+[rank1]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/model.py", line 159, in forward
+[rank1]:     h = self.drop(self.tok(input_ids) + self.pos(pos))
+[rank1]:                                         ~~~~~~~~^^^^^
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank1]:     return self._call_impl(*args, **kwargs)
+[rank1]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank1]:     return inner()
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank1]:     result = forward_call(*args, **kwargs)
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+[rank1]:     return F.embedding(
+[rank1]:            ~~~~~~~~~~~^
+[rank1]:         input,
+[rank1]:         ^^^^^^
+[rank1]:     ...<5 lines>...
+[rank1]:         self.sparse,
+[rank1]:         ^^^^^^^^^^^^
+[rank1]:     )
+[rank1]:     ^
+[rank1]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/functional.py", line 2621, in embedding
+[rank1]:     return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+[rank1]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank1]: IndexError: index out of range in self
+[rank0]: Traceback (most recent call last):
+[rank0]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 861, in <module>
+[rank0]:     main(sys.argv[1:])
+[rank0]:     ~~~~^^^^^^^^^^^^^^
+[rank0]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 843, in main
+[rank0]:     trainer.fit()
+[rank0]:     ~~~~~~~~~~~^^
+[rank0]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 786, in fit
+[rank0]:     self._evaluate_and_sample(last_batch)
+[rank0]:     ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+[rank0]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 732, in _evaluate_and_sample
+[rank0]:     samples = make_samples(
+[rank0]:         self.model, first, cfg, info, self._autocast)
+[rank0]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/train.py", line 304, in make_samples
+[rank0]:     generated = data_mod.generate_samples(
+[rank0]:         model, first[0], cfg.num_samples, info.device)
+[rank0]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/data.py", line 225, in generate_samples
+[rank0]:     logits = model(input_ids=seq)["logits"][:, -1].float().cpu()
+[rank0]:              ~~~~~^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+[rank0]:     return forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1912, in forward
+[rank0]:     else self._run_ddp_forward(*inputs, **kwargs)
+[rank0]:          ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/parallel/distributed.py", line 1737, in _run_ddp_forward
+[rank0]:     return self.module(*inputs, **kwargs)  # type: ignore[index]
+[rank0]:            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank0]:     return inner()
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:   File "/home/claude/ml-distributed-training-workspace/iteration-2/char-lm-ddp-full-logging/with_skill/outputs/model.py", line 159, in forward
+[rank0]:     h = self.drop(self.tok(input_ids) + self.pos(pos))
+[rank0]:                                         ~~~~~~~~^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+[rank0]:     return self._call_impl(*args, **kwargs)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1893, in _call_impl
+[rank0]:     return inner()
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1841, in inner
+[rank0]:     result = forward_call(*args, **kwargs)
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in forward
+[rank0]:     return F.embedding(
+[rank0]:            ~~~~~~~~~~~^
+[rank0]:         input,
+[rank0]:         ^^^^^^
+[rank0]:     ...<5 lines>...
+[rank0]:         self.sparse,
+[rank0]:         ^^^^^^^^^^^^
+[rank0]:     )
+[rank0]:     ^
+[rank0]:   File "/usr/local/lib/python3.13/site-packages/torch/nn/functional.py", line 2621, in embedding
+[rank0]:     return torch.embedding(weight, input, padding_idx, scale_grad_by_freq, sparse)
+[rank0]:            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[rank0]: IndexError: index out of range in self
+W1125 09:29:16.015000 902 dist-packages/torch/distributed/elastic/multiprocessing/api.py:1028] Sending process 907 closing signal SIGTERM
+E1125 09:29:16.019000 902 dist-packages/torch/distributed/elastic/multiprocessing/api.py:1002] failed (exitcode: 1) local_rank: 1 (pid: 908) of binary: /usr/local/bin/python3.13
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 384, in wrapper
+    result = f(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/torch/distributed/run.py", line 1138, in main
+    run(args)
+    ~~~^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/distributed/run.py", line 1129, in run
+    elastic_launch(
+    ~~~~~~~~~~~~~~~
+        config=config,
+        ~~~~~~~~~~~~~~
+        entrypoint=cmd,
+        ~~~~~~~~~~~~~~~
+    )(*cmd_args)
+    ~^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 197, in __call__
+    return launch_agent(
+        self._config,
+    ...<2 lines>...
+        health_check_server=self._health_check_server,
+    )
+  File "/usr/local/lib/python3.13/site-packages/torch/distributed/launcher/api.py", line 386, in launch_agent
+    raise ChildFailedError(
+    ...<2 lines>...
+    )
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2026-11-25_09:29:16
+  host      : localhost
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 907) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-11-25_09:29:16
+  host      : localhost
+  rank      : 1 (local_rank: 1)
+  exitcode  : 1 (pid: 908) 
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
