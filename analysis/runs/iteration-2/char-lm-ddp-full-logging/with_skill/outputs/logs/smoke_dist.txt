@@ -1,0 +1,12 @@
+PASS  1. model builds, params finite  -> 4.821M params
+PASS  2. data: batch loads  -> {'input_ids': '(4, 256) torch.int64', 'labels': '(4, 256) torch.int64'}
+PASS  3. forward pass  -> loss=4.1311
+PASS  4. backward pass (all params get finite grads)  -> grad_norm=12.8836
+PASS  5. overfit one batch (<= 300 steps)  -> loss 4.2023 -> 1.0105 in 91 steps
+PASS  6. attention: flash == reference  -> 6 attention layers, max |diff|=6.33e-08 (tolerance 1e-04)
+PASS  7. mixed precision forward/backward  -> bf16 ok, loss=4.1405
+[W1125 09:28:56.326183297 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:38619 (errno: 97 - Address family not supported by protocol).
+[W1125 09:28:56.350891740 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:38619 (errno: 97 - Address family not supported by protocol).
+PASS  8. distributed (ddp) 2-process check  -> 2 procs, gloo/cpu, strategy=ddp: wrap + fwd/bwd + 2 SGD steps, params in sync
+
+8/8 checks passed
