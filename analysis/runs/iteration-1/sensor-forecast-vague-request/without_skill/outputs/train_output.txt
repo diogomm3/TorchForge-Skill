@@ -1,0 +1,51 @@
+W1124 00:52:54.816000 507 dist-packages/torch/distributed/run.py:982] 
+W1124 00:52:54.816000 507 dist-packages/torch/distributed/run.py:982] *****************************************
+W1124 00:52:54.816000 507 dist-packages/torch/distributed/run.py:982] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W1124 00:52:54.816000 507 dist-packages/torch/distributed/run.py:982] *****************************************
+[W1124 00:52:54.154279927 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:34661 (errno: 97 - Address family not supported by protocol).
+[W1124 00:52:54.233682125 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:35901 (errno: 97 - Address family not supported by protocol).
+[W1124 00:52:59.095334926 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:35901 (errno: 97 - Address family not supported by protocol).
+[W1124 00:52:59.159477997 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:35901 (errno: 97 - Address family not supported by protocol).
+/home/claude/ml-distributed-training-workspace/iteration-1/sensor-forecast-vague-request/without_skill/outputs/forecast/model.py:16: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(enc, layers)
+/home/claude/ml-distributed-training-workspace/iteration-1/sensor-forecast-vague-request/without_skill/outputs/forecast/model.py:16: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.enc = nn.TransformerEncoder(enc, layers)
+wandb: Tracking run with wandb version 0.31.2
+wandb: W&B syncing is set to `offline` in this directory. Run `wandb online` or set WANDB_MODE=online to enable cloud syncing.
+wandb: Run data is saved locally in /home/claude/ml-distributed-training-workspace/iteration-1/sensor-forecast-vague-request/without_skill/outputs/wandb_logs/wandb/offline-run-20261124_005304-nejvgfiz
+wandb: View this run in the terminal with `wandb leet`
+[rank0] world=2 device=cpu params=83,024 train/val/test windows=2681/577/577 global_bs=64 lr=5.00e-04 steps/epoch=41
+[epoch 0] step=41 train_loss=1.2180 val_mse=0.9592 persistence_mse=1.1946 skill=+0.197 best=0.9592 (10.8s)
+[epoch 1] step=60 train_loss=0.9603 val_mse=0.9271 persistence_mse=1.1946 skill=+0.224 best=0.9271 (5.7s)
+stopping: max_steps at step 60
+[test] mse=0.9076 mae=0.7681 persistence_mse=1.1865 skill=+0.235 rmse_orig_units=1.1870
+wandb: 
+wandb: Run history:
+wandb:                        epoch ▁▁▂▂▃▃▄▄▄▄▄▅▅▆▆██
+wandb:                  global_step ▁▁▂▃▃▄▄▅▆▆▆▇▇██
+wandb:                grads/clipped ▁▁▁▁▁▁▁▁▁▁▁▁▁
+wandb:    grads/global_norm_preclip █▇▅▃▂▂▂▁▂▁▂▁▁
+wandb:           sys/data_wait_frac █▃▂█▆▅▄▃▃▂▁▁▁
+wandb:              sys/elapsed_min ▁▁▂▂▃▃▄▄▅▆▇▇█
+wandb:      sys/step_time_compute_s ▁▁▁▃▃▄▄▅▅██▆▇
+wandb:                   train/loss █▆▅▄▅▄▂▂▂▁▁▁▁
+wandb:                     train/lr ▂▄██▇▇▆▅▄▃▂▁▁
+wandb: train/samples_per_sec_global ███▆▅▅▄▄▃▁▁▂▁
+wandb:                          +21 ...
+wandb: 
+wandb: Run summary:
+wandb:                     epoch 2
+wandb:               global_step 60
+wandb:             grads/clipped 0
+wandb: grads/global_norm_preclip 0.35911
+wandb:                  n_params 83024
+wandb:        sys/data_wait_frac 0.00114
+wandb:           sys/elapsed_min 0.29066
+wandb:   sys/step_time_compute_s 0.27345
+wandb:         test/baseline_mse 1.18646
+wandb:                  test/mae 0.76809
+wandb:                       +28 ...
+wandb: 
+wandb: You can sync this run to the cloud by running:
+wandb: wandb sync /home/claude/ml-distributed-training-workspace/iteration-1/sensor-forecast-vague-request/without_skill/outputs/wandb_logs/wandb/offline-run-20261124_005304-nejvgfiz
+wandb: Find logs at: ./wandb_logs/wandb/offline-run-20261124_005304-nejvgfiz/logs
