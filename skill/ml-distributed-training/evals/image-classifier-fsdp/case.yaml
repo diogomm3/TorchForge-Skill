@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: image-classifier-fsdp
+expected_outcome: |
+  A project with an image classifier trained with FSDP (fully_shard / FSDP2 or classic FSDP) via torchrun, dataset reading the ImageFolder layout, a train/val split, forward+backward verified, wandb logging including image samples with predicted labels, gradients and weights; checkpointing and resume; a short run executed with 2 processes (CPU is fine).
+context:
+  scaffold_script: place-files.sh
