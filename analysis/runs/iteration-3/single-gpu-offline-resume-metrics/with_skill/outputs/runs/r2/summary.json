@@ -1,0 +1,13 @@
+{
+  "data/train_size": 1600,
+  "data/val_size": 400,
+  "data/num_classes": 3,
+  "model/params_total": 34307,
+  "model/params_trainable": 34307,
+  "model/params_millions": 0.034,
+  "model/flops_per_fwd_sample": 66944,
+  "best/val_loss": 0.42388710379600525,
+  "best/step": 30,
+  "final/acc": 0.8324999809265137,
+  "final/loss": 0.42388710379600525
+}
