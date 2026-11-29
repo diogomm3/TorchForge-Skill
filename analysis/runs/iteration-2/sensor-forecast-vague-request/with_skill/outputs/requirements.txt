@@ -1,0 +1,4 @@
+torch>=2.6        # FSDP2 `fully_shard` import path (torch.distributed.fsdp) needs a recent 2.x
+numpy
+wandb
+pyyaml            # only if you use --config file.yaml
