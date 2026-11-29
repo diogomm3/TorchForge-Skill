@@ -1,0 +1,80 @@
+{
+  "expectations": [
+    {
+      "text": "A forward and backward pass test was executed on the model and its output shows it passing (finite loss and finite gradients on all parameters)",
+      "passed": true,
+      "evidence": "test_forward_backward.py + test_output.txt: all 31 params finite grads"
+    },
+    {
+      "text": "The testing includes an overfit-a-single-batch check showing the loss dropping substantially",
+      "passed": true,
+      "evidence": "overfit one batch 1.4714 -> 0.0278 (RESULT.md)"
+    },
+    {
+      "text": "A real training run with 2 or more processes (torchrun, CPU or GPU) was executed to completion",
+      "passed": true,
+      "evidence": "torchrun --nproc_per_node=2, world=2 in train_output.txt"
+    },
+    {
+      "text": "Training or validation loss decreased during the executed short training run",
+      "passed": true,
+      "evidence": "train_loss 1.218 -> 0.960; val_mse .959 -> .927 (train_output.txt)"
+    },
+    {
+      "text": "The wandb logging records per-layer gradient information (norms or histograms)",
+      "passed": true,
+      "evidence": "gradhist/<param> histograms and grad-norm scalars"
+    },
+    {
+      "text": "The wandb logging records weight/parameter histograms",
+      "passed": true,
+      "evidence": "weights/<param> histograms"
+    },
+    {
+      "text": "The wandb logging records activation statistics or histograms (e.g. via forward hooks)",
+      "passed": false,
+      "evidence": "no activation logging (no forward hooks)"
+    },
+    {
+      "text": "The wandb logging records data samples together with model predictions (table or images)",
+      "passed": true,
+      "evidence": "forecast plots + test table"
+    },
+    {
+      "text": "Checkpoint saving and resuming training is implemented AND a resume was actually demonstrated in a run",
+      "passed": false,
+      "evidence": "--resume flag exists in train.py but no resumed run was executed or reported"
+    },
+    {
+      "text": "The training script uses mixed precision, gradient clipping and an LR warmup/decay schedule",
+      "passed": true,
+      "evidence": "bf16 autocast on CUDA, clip_grad_norm_, warmup + cosine"
+    },
+    {
+      "text": "A multi-GPU torchrun launch command is provided to the user",
+      "passed": true,
+      "evidence": "torchrun --standalone --nproc_per_node=NUM_GPUS train.py ..."
+    },
+    {
+      "text": "The choices/defaults made on the user's behalf (model size, strategy, logging level, split, etc.) are explicitly stated",
+      "passed": true,
+      "evidence": "choices listed at top of RESULT.md (96/24 window, 70/15/15 split)"
+    },
+    {
+      "text": "The wandb logging records throughput/step-time and GPU or memory stats",
+      "passed": true,
+      "evidence": "throughput, data-wait fraction, GPU memory logged"
+    },
+    {
+      "text": "The train/validation split is chronological (no random shuffling across time) so there is no leakage",
+      "passed": true,
+      "evidence": "chronological 70/15/15 split, train-only normalisation"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "failed": 2,
+    "total": 14,
+    "pass_rate": 0.86
+  }
+}
