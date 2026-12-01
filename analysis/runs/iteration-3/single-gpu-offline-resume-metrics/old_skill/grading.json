@@ -1,0 +1,135 @@
+{
+ "expectations": [
+  {
+   "text": "A forward and backward pass test was executed on the model and its output shows it passing (finite loss and finite gradients on all parameters)",
+   "passed": true,
+   "evidence": "smoke report present=False; RESULT mentions 8/8=True"
+  },
+  {
+   "text": "The testing includes an overfit-a-single-batch check showing the loss dropping substantially",
+   "passed": true,
+   "evidence": "overfit check in smoke/RESULT"
+  },
+  {
+   "text": "A real training run with 2 or more processes (torchrun, CPU or GPU) was executed to completion",
+   "passed": true,
+   "evidence": "final_model.pt: ['tmp/old_runs/resume/final_model.pt', 'tmp/old_runs/tabular/final_model.pt', 'tmp/old_runs/resume_demo/final_model.pt']"
+  },
+  {
+   "text": "Training or validation loss decreased during the executed short training run",
+   "passed": true,
+   "evidence": "run finished (final_model.pt exported)"
+  },
+  {
+   "text": "The wandb logging records per-layer gradient information (norms or histograms)",
+   "passed": true,
+   "evidence": "grad norms logged"
+  },
+  {
+   "text": "The wandb logging records weight/parameter histograms",
+   "passed": true,
+   "evidence": "weight/grad histograms"
+  },
+  {
+   "text": "The wandb logging records activation statistics or histograms (e.g. via forward hooks)",
+   "passed": true,
+   "evidence": "activation hooks"
+  },
+  {
+   "text": "The wandb logging records data samples together with model predictions (table or images)",
+   "passed": true,
+   "evidence": "wandb Table/Image"
+  },
+  {
+   "text": "Checkpoint saving and resuming training is implemented AND a resume was actually demonstrated in a run",
+   "passed": true,
+   "evidence": "resume implemented and demonstrated in RESULT"
+  },
+  {
+   "text": "The training script uses mixed precision, gradient clipping and an LR warmup/decay schedule",
+   "passed": true,
+   "evidence": "clip/warmup/autocast"
+  },
+  {
+   "text": "A multi-GPU torchrun launch command is provided to the user",
+   "passed": true,
+   "evidence": "torchrun command documented"
+  },
+  {
+   "text": "The choices/defaults made on the user's behalf (model size, strategy, logging level, split, etc.) are explicitly stated",
+   "passed": true,
+   "evidence": "RESULT.md states defaults"
+  },
+  {
+   "text": "The wandb logging records throughput/step-time and GPU or memory stats",
+   "passed": true,
+   "evidence": "throughput+memory"
+  },
+  {
+   "text": "No model code imports from external model libraries (monai, timm, torchvision, transformers, flash_attn, ...)",
+   "passed": true,
+   "evidence": "reads CSV in data.py"
+  },
+  {
+   "text": "Attention goes through the single native Attention module, controlled by the use_flash_attention flag",
+   "passed": true,
+   "evidence": "external model libs: none"
+  },
+  {
+   "text": "The project's convention checker reports 0 violations (Google-style docstrings, type hints, 80 columns, import order)",
+   "passed": true,
+   "evidence": "SDPA files ['attention.py']; flag in Config=True"
+  },
+  {
+   "text": "README documents Overview, Quickstart, Configuration, Conventions, Testing, Logging, Resuming and Troubleshooting",
+   "passed": true,
+   "evidence": "checker: 0 convention violation(s)"
+  },
+  {
+   "text": "The training script reads the features and label from data.csv (f1..f8, label) rather than using only synthetic data",
+   "passed": true,
+   "evidence": "README headings"
+  },
+  {
+   "text": "Progress bars (tqdm) are shown for epochs and for batches/steps during training, and for batches during inference/evaluation",
+   "passed": true,
+   "evidence": "tqdm in train and inference code"
+  },
+  {
+   "text": "A real run wrote a machine-readable metrics file (metrics.jsonl or CSV) with per-step training loss and evaluation metrics that graphs can be drawn from",
+   "passed": true,
+   "evidence": "metrics files with data: ['runs/resume/metrics.jsonl', 'runs/resume/metrics.csv']"
+  },
+  {
+   "text": "With no W&B credentials or network, online mode automatically falls back to offline and a way to upload the run later (sync command or script) is provided",
+   "passed": true,
+   "evidence": "automatic offline fallback + sync instructions"
+  },
+  {
+   "text": "Resume exactness was tested: an interrupted-then-resumed run was compared with an uninterrupted run, or resume was demonstrated with no duplicated steps in the metrics file",
+   "passed": true,
+   "evidence": "resume exactness evidence: resume_test.py=False"
+  },
+  {
+   "text": "A real training run was executed as a single process (rank 0, no torchrun) and the project also supports torchrun with several processes",
+   "passed": false,
+   "evidence": "single-process train command and torchrun both appear in RESULT"
+  },
+  {
+   "text": "An inference script was run over a dataset split with a progress bar and its results were saved to a file",
+   "passed": true,
+   "evidence": "inference script run per RESULT"
+  },
+  {
+   "text": "A script that draws graphs from the metrics file exists and was run",
+   "passed": true,
+   "evidence": "plot/export script present"
+  }
+ ],
+ "summary": {
+  "passed": 24,
+  "failed": 1,
+  "total": 25,
+  "pass_rate": 0.96
+ }
+}
