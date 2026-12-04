@@ -1,0 +1,45 @@
+[
+  {
+    "check": "1. model builds, params finite",
+    "ok": true,
+    "detail": "4.821M params"
+  },
+  {
+    "check": "2. data: batch loads",
+    "ok": true,
+    "detail": {
+      "input_ids": "(4, 256) torch.int64",
+      "labels": "(4, 256) torch.int64"
+    }
+  },
+  {
+    "check": "3. forward pass",
+    "ok": true,
+    "detail": "loss=4.1311"
+  },
+  {
+    "check": "4. backward pass (all params get finite grads)",
+    "ok": true,
+    "detail": "grad_norm=12.8836"
+  },
+  {
+    "check": "5. overfit one batch (<= 300 steps)",
+    "ok": true,
+    "detail": "loss 4.2023 -> 1.0105 in 91 steps"
+  },
+  {
+    "check": "6. attention: flash == reference",
+    "ok": true,
+    "detail": "6 attention layers, max |diff|=6.33e-08 (tolerance 1e-04)"
+  },
+  {
+    "check": "7. mixed precision forward/backward",
+    "ok": true,
+    "detail": "bf16 ok, loss=4.1405"
+  },
+  {
+    "check": "8. distributed (ddp) 2-process check",
+    "ok": true,
+    "detail": "2 procs, gloo/cpu, strategy=ddp: wrap + fwd/bwd + 2 SGD steps, params in sync"
+  }
+]
